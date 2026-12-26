@@ -335,6 +335,19 @@
       if (!market) throw new Error(`Market not found: ${symbol}`);
       return num(market.price);
     }
+    // تابع نمونه برای دریافت داده‌های فیات و طلا از مخازن معتبر JSON روی گیت‌هاب
+    async function getIranMarketData() {
+      // استفاده از منبع باز بروزرسانی شده از بازار آزاد
+      const url = 'https://raw.githubusercontent.com/HosseinOdd/Navasan-API/main/data/fiat.json';
+      const goldUrl = 'https://raw.githubusercontent.com/HosseinOdd/Navasan-API/main/data/gold.json';
+      
+      const [fiatData, goldData] = await Promise.all([
+        fetchWithTimeout(url),
+        fetchWithTimeout(goldUrl)
+      ]);
+      
+      return { fiat: fiatData, gold: goldData };
+    }
 
     function setText(id, value){
       const el = document.getElementById(id);
