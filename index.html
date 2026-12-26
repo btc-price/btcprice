@@ -337,18 +337,33 @@
       return num(market.price);
     }
     // تابع نمونه برای دریافت داده‌های فیات و طلا از مخازن معتبر JSON روی گیت‌هاب
-    async function getIranMarketData() {
-      // استفاده از منبع باز بروزرسانی شده از بازار آزاد
-      const url = 'https://raw.githubusercontent.com/HosseinOdd/Navasan-API/main/data/fiat.json';
-      const goldUrl = 'https://raw.githubusercontent.com/HosseinOdd/Navasan-API/main/data/gold.json';
-      
-      const [fiatData, goldData] = await Promise.all([
-        fetchWithTimeout(url),
-        fetchWithTimeout(goldUrl)
-      ]);
-      
-      return { fiat: fiatData, gold: goldData };
-    }
+async function getUsdPrice() {
+  const url =
+    'https://raw.githubusercontent.com/HosseinOdd/Navasan-API/main/data/fiat.json';
+
+  const data = await fetchWithTimeout(url);
+
+  if (!data || !data.usd || data.usd.value === undefined) {
+    throw new Error('USD price not found');
+  }
+
+  // مقدار منبع ریال است؛ تبدیل ریال به تومان
+  return num(data.usd.value) / 10;
+}
+
+async function getGoldPrice() {
+  const url =
+    'https://raw.githubusercontent.com/HosseinOdd/Navasan-API/main/data/gold.json';
+
+  const data = await fetchWithTimeout(url);
+
+  if (!data || !data['18ayar'] || data['18ayar'].value === undefined) {
+    throw new Error('Gold 18 ayar price not found');
+  }
+
+  // مقدار منبع ریال است؛ تبدیل ریال به تومان
+  return num(data['18ayar'].value) / 10;
+}
 
     function setText(id, value){
       const el = document.getElementById(id);
