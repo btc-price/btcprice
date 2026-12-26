@@ -532,8 +532,49 @@ async function getGoldPrice() {
       const timeStr = now.toLocaleTimeString('fa-IR');
       document.getElementById('lastUpdate').textContent = `آخرین به‌روزرسانی: ${timeStr}`;
     }
-
     function renderQuickLinks() {
+      const box = document.getElementById('quickLinks');
+      box.innerHTML = '';
+
+      quickLinks.forEach(item => {
+        // ۱. اگر دستور شکست سطر داشت
+        if (item.newRow) {
+          const br = document.createElement('span');
+          br.className = 'quick-links-break';
+          box.appendChild(br);
+        }
+
+        // ۲. اگر دستور جداکننده درون یک سطر داشت
+        if (item.divider) {
+          const div = document.createElement('span');
+          div.className = 'quick-links-divider';
+          div.textContent = ' | '; // خط عمودی؛ اگر فقط فاصله می‌خواهید این خط را خالی بگذارید
+          box.appendChild(div);
+        }
+
+        // ۳. ساخت لینک
+        const a = document.createElement('a');
+        a.className = 'quick-link';
+        a.href = item.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.title = item.title;
+
+        if (item.icon) {
+          const img = document.createElement('img');
+          img.src = item.icon;
+          img.alt = item.title;
+          img.className = 'quick-link-icon';
+          a.appendChild(img);
+        } else {
+          a.textContent = item.title;
+        }
+
+        box.appendChild(a);
+      });
+    }
+
+    function renderQuickLinksORG() {
       const box = document.getElementById('quickLinks');
       box.innerHTML = '';
       quickLinks.forEach(item => {
