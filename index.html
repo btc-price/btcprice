@@ -290,7 +290,59 @@
     // ===== لیست لینک‌های سریع =====
     // برای اضافه کردن لینک جدید، فقط یک آیتم به این آرایه اضافه کنید:
     // { title: 'نام سایت', url: 'https://example.com/' },
-    const quickLinks = [
+
+        const quickLinks = [
+      // سطر ۱: پیام‌رسان‌ها
+      { title: 'ایتا', url: 'https://web.eitaa.com/' },
+      { title: 'روبیکا', url: 'https://web.rubika.ir/' },
+      { title: 'بله', url: 'https://web.bale.ai/chat' },
+
+      // سطر ۲: ژورنال‌ها و مقالات (شروع از سطر جدید)
+      { title: 'CSSC: Ruzegar, JSCS: ARMA', url: 'https://rp.tandfonline.com/dashboard/', newRow: true },
+      { title: 'EnvStat: NZadeh1', url: 'https://submission.springernature.com/submission-details/04b152b9-25b1-4239-aa4f-8ab1515c0a54' },
+      { title: 'JSTP: Mohammadi', url: 'https://www.editorialmanager.com/jstp/default2.aspx' },
+      { title: 'JIRSS: NZadeh2', url: 'https://jirss.irstat.ir/author?_action=processed' },
+
+      // سطر ۳: ایمیل، گوگل و ورزش (شروع از سطر جدید)
+      { title: 'GMail', url: 'https://gmail.com', newRow: true },
+      { title: 'YMAil', url: 'https://mail.yahoo.com', newRow: false },
+      { title: 'Varzesh3', url: 'https://www.varzesh3.com' },
+      { title: 'Scholar', url: 'https://scholar.google.com' },
+      { title: 'Meet', url: 'https://meet.google.com/ofb-wxfc-jde' },
+
+      // سطر ۴: سامانه‌های دانشگاه یاسوج (شروع از سطر جدید)
+      { title: 'گلستان', url: 'https://golestan.yu.ac.ir', newRow: true },
+      { title: 'دیدگاه', url: 'https://didgah.yu.ac.ir' },
+      { title: 'علم‌سنجی (scimet)', url: 'https://scimet.yu.ac.ir' },
+      { title: 'کلاس', url: 'https://webinar.yu.ac.ir/admin/home/homepage?account-id=7&principal-id=32871&showNotif=true' },
+
+      // سطر ۵: چت‌بات‌های هوش مصنوعی (شروع از سطر جدید)
+      { title: 'GapGPT', url: 'https://gapgpt.app/chat', newRow: true },
+      { title: 'DeepSeek', url: 'https://chat.deepseek.com/' },
+      { title: 'GPT', url: 'https://chat.openai.com/chat' }
+    ];
+
+    function renderQuickLinks() {
+      const box = document.getElementById('quickLinks');
+      box.innerHTML = '';
+      quickLinks.forEach(item => {
+        if (item.newRow) {
+          const br = document.createElement('span');
+          br.className = 'quick-links-break';
+          box.appendChild(br);
+        }
+
+        const a = document.createElement('a');
+        a.className = 'quick-link';
+        a.href = item.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = item.title;
+        box.appendChild(a);
+      });
+    }
+
+    const quickLinksOLD = [
       { title: 'ایتا', url: 'https://web.eitaa.com/' },
       { title: 'روبیکا', url: 'https://web.rubika.ir/' },
       { title: 'بله', url: 'https://web.bale.ai/chat' },
@@ -500,7 +552,7 @@ async function getGoldPrice() {
       });
     }
 
-    function renderQuickLinks() {
+    function renderQuickLinksOLD() {
       const box = document.getElementById('quickLinks');
       box.innerHTML = '';
       quickLinks.forEach(item => {
