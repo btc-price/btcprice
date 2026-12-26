@@ -347,8 +347,7 @@ async function getUsdPrice() {
     throw new Error('USD price not found');
   }
 
-  // مقدار منبع ریال است؛ تبدیل ریال به تومان
-  return num(data.usd.value) / 10;
+  return num(data.usd.value);
 }
 
 async function getGoldPrice() {
@@ -361,8 +360,7 @@ async function getGoldPrice() {
     throw new Error('Gold 18 ayar price not found');
   }
 
-  // مقدار منبع ریال است؛ تبدیل ریال به تومان
-  return num(data['18ayar'].value) / 10;
+  return num(data['18ayar'].value);
 }
 
     function setText(id, value){
@@ -463,78 +461,6 @@ async function getGoldPrice() {
       }
 
       // وضعیت کلی داشبورد
-      const failedCount = results.filter(r => r.status === 'rejected').length;
-
-      if (failedCount === 0) {
-        status.className = 'ok';
-        status.textContent = 'داده‌ها با موفقیت دریافت شدند.';
-      } else if (failedCount < results.length) {
-        status.className = 'warn';
-        status.textContent = `${failedCount} مورد از ${results.length} دریافت نشد. بقیه نمایش داده شده‌اند.`;
-      } else {
-        status.className = 'error';
-        status.textContent = 'هیچ‌کدام از داده‌ها دریافت نشدند. اتصال اینترنت یا دسترسی به APIها را بررسی کنید.';
-      }
-
-      // زمان آخرین به‌روزرسانی
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString('fa-IR');
-      document.getElementById('lastUpdate').textContent = `آخرین به‌روزرسانی: ${timeStr}`;
-    }
-
-    async function refreshOLD(){
-      const status = document.getElementById('status');
-      status.className = 'ok';
-      status.innerHTML = 'در حال دریافت داده... <span class="loading"></span>';
-
-      const results = await Promise.allSettled([
-        getOrderbook('USDTIRT'),
-        getOrderbook('BTCUSDT'),
-        getBitpinPrice('USDT_IRT'),
-        getBitpinPrice('BTC_USDT')
-      ]);
-
-      const [usdtirt1, btcusdt1, usdtirt2, btcusdt2] = results;
-
-      // نوبیتکس
-      if (usdtirt1.status === 'fulfilled') {
-        const val = usdtirt1.value.last / 10; // ریال به تومان
-        setText('usdtirt1-last', fmt(val));
-        setChange('usdtirt1-change', val, prevValues.usdtirt1);
-        prevValues.usdtirt1 = val;
-      } else {
-        setText('usdtirt1-last', '---');
-      }
-
-      if (btcusdt1.status === 'fulfilled') {
-        const val = btcusdt1.value.last;
-        setText('btcusdt1-last', fmt(val));
-        setChange('btcusdt1-change', val, prevValues.btcusdt1);
-        prevValues.btcusdt1 = val;
-      } else {
-        setText('btcusdt1-last', '---');
-      }
-
-      // بیت‌پین
-      if (usdtirt2.status === 'fulfilled') {
-        const val = usdtirt2.value;
-        setText('usdtirt2-last', fmt(val));
-        setChange('usdtirt2-change', val, prevValues.usdtirt2);
-        prevValues.usdtirt2 = val;
-      } else {
-        setText('usdtirt2-last', '---');
-      }
-
-      if (btcusdt2.status === 'fulfilled') {
-        const val = btcusdt2.value;
-        setText('btcusdt2-last', fmt(val));
-        setChange('btcusdt2-change', val, prevValues.btcusdt2);
-        prevValues.btcusdt2 = val;
-      } else {
-        setText('btcusdt2-last', '---');
-      }
-
-      // وضعیت
       const failedCount = results.filter(r => r.status === 'rejected').length;
 
       if (failedCount === 0) {
