@@ -166,6 +166,18 @@
       display: block;
       object-fit: contain;
     }
+    /* خط جداکننده شیک بین دسته‌ها در یک سطر */
+    .quick-links-divider {
+      display: inline-flex;
+      align-items: center;
+      color: var(--text-muted);
+      opacity: 0.4;
+      font-size: 16px;
+      font-weight: 300;
+      margin: 0 8px; /* ایجاد فاصله تب‌مانند از دو طرف */
+      user-select: none;
+    }
+
     .quick-links a {
       display: inline-flex;
       align-items: center;
@@ -185,7 +197,7 @@
       transform: translateY(-2px);
     }
     .quick-links a::before {
-      content: '🔗';
+      content: none; /* content: '🔗'; */
       font-size: 12px;
     }
     .open-all-btn {
@@ -314,30 +326,26 @@
         url: 'https://web.bale.ai/chat', 
         icon: 'https://web.bale.ai/favicon.ico' 
       },
+      { title: 'GMail', url: 'https://mail.google.com/', icon: 'https://ssl.gstatic.com/ui/v1/icons/mail/images/favicon_gmail_2026_v2.ico', divider: true},
+      { title: 'YMAil', url: 'https://mail.yahoo.com', icon: 'https://mail.yahoo.com/favicon.ico' },
+      { title: 'Varzesh3', url: 'https://www.varzesh3.com', icon: 'https://www.varzesh3.ir/favicon.ico' },
+      { title: 'Scholar', url: 'https://scholar.google.com', icon: 'https://scholar.google.com/favicon.ico' },
+      { title: 'Meet', url: 'https://meet.google.com/ofb-wxfc-jde', icon: 'https://www.gstatic.com/meet/icons/favicon-2026-v2.png' },
+      { title: 'GapGPT', url: 'https://gapgpt.app/chat', icon: 'https://gapgpt.app/favicon.ico', divider: true },
+      { title: 'DeepSeek', url: 'https://chat.deepseek.com/', icon: 'https://deepseek.com/favicon.ico' },
+      { title: 'GPT', url: 'https://chat.openai.com/chat', icon: 'https://chargoon.com/wp-content/uploads/2025/08/logo-01.png' },
 
-      // سطر ۲: ژورنال‌ها و مقالات
+      // سطر ۲: ژورنال‌ها و مقالات و دانشگاهی
       { title: 'CSSC: Ruzegar, JSCS: ARMA', url: 'https://rp.tandfonline.com/dashboard/', newRow: true },
       { title: 'EnvStat: NZadeh1', url: 'https://submission.springernature.com/submission-details/04b152b9-25b1-4239-aa4f-8ab1515c0a54' },
       { title: 'JSTP: Mohammadi', url: 'https://www.editorialmanager.com/jstp/default2.aspx' },
       { title: 'JIRSS: NZadeh2', url: 'https://jirss.irstat.ir/author?_action=processed' },
 
-      // سطر ۳: ایمیل، گوگل و ورزش (با نماد)
-      { title: 'GMail', url: 'https://mail.google.com/', icon: 'https://ssl.gstatic.com/ui/v1/icons/mail/images/favicon_gmail_2026_v2.ico', newRow: true },
-      { title: 'YMAil', url: 'https://mail.yahoo.com', icon: 'https://mail.yahoo.com/favicon.ico' },
-      { title: 'Varzesh3', url: 'https://www.varzesh3.com', icon: 'https://https://www.varzesh3.ir/favicon.ico' },
-      { title: 'Scholar', url: 'https://scholar.google.com', icon: 'https://scholar.google.com/favicon.ico' },
-      { title: 'Meet', url: 'https://meet.google.com/ofb-wxfc-jde', icon: 'https://www.gstatic.com/meet/icons/favicon-2026-v2.png' },
-
-      // سطر ۴: سامانه‌های دانشگاهی (متنی)
-      { title: 'گلستان', url: 'https://golestan.yu.ac.ir', newRow: true },
+      { title: 'گلستان', url: 'https://golestan.yu.ac.ir', divider: true },
       { title: 'دیدگاه', url: 'https://didgah.yu.ac.ir' },
       { title: 'علم‌سنجی (scimet)', url: 'https://scimet.yu.ac.ir' },
-      { title: 'کلاس', url: 'https://webinar.yu.ac.ir/admin/home/homepage?account-id=7&principal-id=32871&showNotif=true' },
+      { title: 'کلاس', url: 'https://webinar.yu.ac.ir/admin/home/homepage?account-id=7&principal-id=32871&showNotif=true' }
 
-      // سطر ۵: هوش‌های مصنوعی (با نماد)
-      { title: 'GapGPT', url: 'https://gapgpt.app/chat', icon: 'https://gapgpt.app/favicon.ico', newRow: true },
-      { title: 'DeepSeek', url: 'https://chat.deepseek.com/', icon: 'https://deepseek.com/favicon.ico' },
-      { title: 'GPT', url: 'https://chat.openai.com/chat', icon: 'https://chargoon.com/wp-content/uploads/2025/08/logo-01.png' }
     ];
 
     function num(x){
